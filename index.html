@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LKPD Interaktif - Think Pair Share</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body { background: linear-gradient(135deg, #bfdbfe, #c7d2fe); }
+    .fade { animation: fadeIn 0.5s ease-in-out; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col items-center justify-center py-10 px-4">
+  <div class="w-full max-w-2xl bg-white/90 shadow-2xl rounded-2xl p-6 fade">
+    <h1 id="title" class="text-2xl font-bold text-center mb-4 text-indigo-700">LKPD Interaktif - Think Pair Share 📜</h1>
+    <div class="w-full bg-indigo-100 h-2 rounded-full mb-4">
+      <div id="progress" class="h-2 bg-indigo-500 rounded-full" style="width: 20%"></div>
+    </div>
+
+    <div id="content" class="text-gray-700"></div>
+
+    <div id="buttons" class="flex justify-between mt-4"></div>
+  </div>
+
+  <script>
+    let step = 1;
+    const content = document.getElementById('content');
+    const buttons = document.getElementById('buttons');
+    const progress = document.getElementById('progress');
+
+    const data = { think: '', pair: '', share: '', reflection: '' };
+
+    function updateProgress() {
+      progress.style.width = `${(step / 5) * 100}%`;
+    }
+
+    function render() {
+      updateProgress();
+      content.innerHTML = '';
+      buttons.innerHTML = '';
+
+      if (step === 1) {
+        content.innerHTML = `
+          <h2 class='text-lg font-semibold mb-2 text-blue-800'>Langkah 1: Think 🤔</h2>
+          <p class='mb-3'>Tonton video singkat atau baca pengantar tentang konflik pusat dan daerah di masa awal kemerdekaan.<br/>Tuliskan pendapatmu: <b>Mengapa daerah merasa tidak puas terhadap kebijakan pusat?</b></p>
+          <textarea id='think' class='w-full border rounded-lg p-2 mb-3' rows='4' placeholder='Tuliskan pendapatmu di sini...'>${data.think}</textarea>
+        `;
+        buttons.innerHTML = `<button class='bg-indigo-600 text-white px-4 py-2 rounded-lg' onclick='nextStep(2)'>Lanjut ke Pair →</button>`;
+      }
+      else if (step === 2) {
+        content.innerHTML = `
+          <h2 class='text-lg font-semibold mb-2 text-blue-800'>Langkah 2: Pair 👥</h2>
+          <p class='mb-3'>Diskusikan dengan teman sebangkumu. Rumuskan bersama solusi untuk menjaga keseimbangan antara pusat dan daerah.</p>
+          <textarea id='pair' class='w-full border rounded-lg p-2 mb-3' rows='4' placeholder='Tuliskan hasil diskusi berdua di sini...'>${data.pair}</textarea>
+        `;
+        buttons.innerHTML = `
+          <button class='border border-indigo-600 text-indigo-600 px-4 py-2 rounded-lg' onclick='prevStep(1)'>← Kembali</button>
+          <button class='bg-indigo-600 text-white px-4 py-2 rounded-lg' onclick='nextStep(3)'>Lanjut ke Share →</button>`;
+      }
+      else if (step === 3) {
+        content.innerHTML = `
+          <h2 class='text-lg font-semibold mb-2 text-blue-800'>Langkah 3: Share 💬</h2>
+          <p class='mb-3'>Bagikan hasil diskusimu di kelas (atau di forum digital). Tuliskan versi akhir argumen kelompokmu di bawah ini.</p>
+          <textarea id='share' class='w-full border rounded-lg p-2 mb-3' rows='4' placeholder='Tuliskan argumen kelompokmu di sini...'>${data.share}</textarea>
+        `;
+        buttons.innerHTML = `
+          <button class='border border-indigo-600 text-indigo-600 px-4 py-2 rounded-lg' onclick='prevStep(2)'>← Kembali</button>
+          <button class='bg-indigo-600 text-white px-4 py-2 rounded-lg' onclick='nextStep(4)'>Lanjut ke Refleksi →</button>`;
+      }
+      else if (step === 4) {
+        content.innerHTML = `
+          <h2 class='text-lg font-semibold mb-2 text-blue-800'>Langkah 4: Refleksi 🕊️</h2>
+          <p class='mb-3'>Setelah berdiskusi, apa yang kamu pelajari tentang pentingnya toleransi dan kerja sama antara pusat dan daerah dalam menjaga keutuhan NKRI?</p>
+          <textarea id='reflection' class='w-full border rounded-lg p-2 mb-3' rows='4' placeholder='Tuliskan refleksimu di sini...'>${data.reflection}</textarea>
+        `;
+        buttons.innerHTML = `
+          <button class='border border-indigo-600 text-indigo-600 px-4 py-2 rounded-lg' onclick='prevStep(3)'>← Kembali</button>
+          <button class='bg-green-600 text-white px-4 py-2 rounded-lg' onclick='nextStep(5)'>Selesai 🎉</button>`;
+      }
+      else if (step === 5) {
+        content.innerHTML = `
+          <h2 class='text-2xl font-bold text-green-700 mb-3 text-center'>Hebat! 🌟</h2>
+          <p class='text-gray-700 mb-4 text-center'>Kamu telah menyelesaikan semua tahap LKPD Think-Pair-Share dengan baik.</p>
+          <p class='font-semibold text-indigo-600 text-center'>Kamu mendapat badge: 🏅 Penjaga Persatuan</p>
+        `;
+        buttons.innerHTML = `<div class='w-full flex justify-center'><button class='bg-indigo-600 text-white px-4 py-2 rounded-lg mt-4' onclick='resetAll()'>Mulai Ulang ↻</button></div>`;
+      }
+    }
+
+    function nextStep(next) {
+      if (step === 1) data.think = document.getElementById('think').value.trim();
+      if (step === 2) data.pair = document.getElementById('pair').value.trim();
+      if (step === 3) data.share = document.getElementById('share').value.trim();
+      if (step === 4) data.reflection = document.getElementById('reflection').value.trim();
+      step = next;
+      render();
+    }
+
+    function prevStep(prev) {
+      step = prev;
+      render();
+    }
+
+    function resetAll() {
+      step = 1;
+      data.think = data.pair = data.share = data.reflection = '';
+      render();
+    }
+
+    render();
+  </script>
+</body>
+</html>
